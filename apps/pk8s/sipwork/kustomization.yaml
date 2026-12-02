@@ -10,11 +10,16 @@ resources:
   - storage.yaml
   - services_ext.yaml
   - ingress.yaml
+  - fastmcp.yaml
   - open-webui.yaml
 configMapGenerator:
   - name: open-webui-values
     namespace: flux-system
     files:
       - values-open-webui.yaml=open-webui-values.yaml
+  - name: fastmcp-values
+    namespace: flux-system
+    files:
+      - values-fastmcp.yaml=fastmcp-values.yaml
 configurations:
   - kustomizeconfig.yaml

@@ -1,0 +1,40 @@
+---
+server:
+  name: fastmcp
+  logLevel: WARNING
+  logFormat: json
+  strictLoading: true
+initSync:
+  enabled: true
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    interval: 30s
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  annotations:
+    traefik.ingress.kubernetes.io/router.tls: 'true'
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-redirectscheme@kubernetescrd,traefik-internal-ipallowlist@kubernetescrd
+    traefik.frontend.passHostHeader: 'true'
+  hosts:
+    - host: mcp.sipwork.pro
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - hosts:
+        - mcp.sipwork.pro
+      secretName: sipwork.pro-tls
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: freenas-iscsi-csi
+  accessModes:
+    - ReadWriteOnce
+sources:
+  git:
+    enabled: true
+    repository: https://github.com/linuxmaniac/mcp.git

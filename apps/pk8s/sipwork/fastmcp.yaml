@@ -1,0 +1,39 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmChart
+metadata:
+  name: fastmcp
+  namespace: flux-system
+spec:
+  interval: 6h
+  chart: fastmcp-server
+  reconcileStrategy: ChartVersion
+  sourceRef:
+    kind: HelmRepository
+    name: helmforgedev
+  version: 1.7.x
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: fastmcp
+  namespace: flux-system
+spec:
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  driftDetection:
+    mode: enabled
+  interval: 30m
+  releaseName: fastmcp
+  targetNamespace: sipwork
+  serviceAccountName: helm-controller
+  chartRef:
+    kind: HelmChart
+    name: fastmcp
+    namespace: flux-system
+  valuesFrom:
+    - kind: ConfigMap
+      name: fastmcp-values
+      valuesKey: values-fastmcp.yaml
