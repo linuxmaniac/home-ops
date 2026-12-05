@@ -4,7 +4,7 @@ name: pk8s-dev
 talos:
   version: v1.14.7
 kubernetes:
-  version: 1.37.2
+  version: 1.37.3
   manifests:
     - name: cilium
       file: cilium.yaml
