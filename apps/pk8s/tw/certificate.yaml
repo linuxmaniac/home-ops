@@ -17,6 +17,6 @@ spec:
   secretTemplate:
     annotations:
       reflector.v1.k8s.emberstack.com/reflection-allowed: 'true'
-      reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: flux-system,tw,plex,jenkins,infra,monitoring
+      reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: flux-system,tw,plex,infra,monitoring
       reflector.v1.k8s.emberstack.com/reflection-auto-enabled: 'true'
-      reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: flux-system,tw,plex,jenkins,infra,monitoring
+      reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: flux-system,tw,plex,infra,monitoring
