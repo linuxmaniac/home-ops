@@ -2,7 +2,8 @@
 kind: Cluster
 name: pk8s-dev
 talos:
-  version: v1.14.9
+  version: v1.15.0
+  configContract: v1.15
 kubernetes:
   version: 1.37.4
   manifests:
