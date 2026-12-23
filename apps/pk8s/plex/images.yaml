@@ -236,7 +236,7 @@ metadata:
   name: profilarr
   namespace: plex
 spec:
-  image: santiagosayshey/profilarr
+  image: ghcr.io/dictionarry-hub/profilarr
   interval: 12h
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
@@ -250,7 +250,7 @@ spec:
     namespace: plex
   policy:
     semver:
-      range: '>=1.1.0'
+      range: '>=2.0.0'
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository

@@ -1,3 +1,4 @@
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -21,15 +22,15 @@ spec:
         - env:
             - name: PORT
               value: '11011'
-            - name: BASE_PATH
-              value: /profilarr
             - name: PGID
               value: '1000'
             - name: PUID
               value: '1000'
             - name: TZ
               value: Europe/Madrid
-          image: santiagosayshey/profilarr:v1.1.5 # {"$imagepolicy": "plex:profilarr"}
+            - name: ORIGIN
+              value: https://profilarr.torreviejawireless.org
+          image: ghcr.io/dictionarry-hub/profilarr:v2.3.0 # {"$imagepolicy": "plex:profilarr"}
           name: profilarr
           ports:
             - containerPort: 6868
